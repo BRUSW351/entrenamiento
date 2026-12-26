@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mi plan de estética</title>
+  <link rel="stylesheet" href="estilos/estilo.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <h1>Mi plan de estética</h1>
+      </div>
+      <nav class="tabs" id="nav-tabs" aria-label="Navegación principal">
+        <button class="tab-btn active" data-tab="inicio">Inicio</button>
+        <button class="tab-btn" data-tab="rutina">Rutina</button>
+        <button class="tab-btn" data-tab="dieta">Dieta</button>
+        <button class="tab-btn" data-tab="suplementos">Suplementos</button>
+        <button class="tab-btn" data-tab="progreso">Progreso</button>
+        <button class="tab-btn" data-tab="consejos">Consejos</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- INICIO -->
+    <section id="tab-inicio" class="tab-panel active">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Mi perfil</h2>
+          <p class="lead">
+            72 kg, 1,69 m. Vengo de calistenia en casa, empiezo gimnasio y juego fútbol.
+            Objetivo: ganar músculo, marcar abdomen y lograr forma en V (hombros y espalda
+            anchos, cintura estrecha).
+          </p>
+          <p class="meta-line">Varón, 20 años, buena salud.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-head-row">
+            <h2>Lista diaria</h2>
+            <span class="badge" id="daily-counter">0 / 5</span>
+          </div>
+          <ul class="checklist" id="daily-checklist"></ul>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card accent-border">
+          <h2>Adaptación (semanas 1 y 2)</h2>
+          <p>
+            Hacer una serie menos por ejercicio, terminar pudiendo hacer 2 o 3 repeticiones más
+            y priorizar la técnica. Omitir el HIIT.
+          </p>
+        </div>
+
+        <div class="card">
+          <h2>Qué esperar</h2>
+          <ul class="simple-list">
+            <li><strong>Mes 1:</strong> mejor técnica y más fuerza.</li>
+            <li><strong>Meses 2 y 3:</strong> primeros cambios visibles.</li>
+            <li><strong>Meses 6 a 12:</strong> cambio claro si soy constante.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- RUTINA -->
+    <section id="tab-rutina" class="tab-panel">
+      <div class="card">
+        <p class="note-line">
+          <strong>Antes de entrenar:</strong> 5-8 min de calentamiento y 2 series ligeras del primer ejercicio.
+          Terminar cada serie pudiendo hacer solo 1 o 2 repeticiones más. Bajar el peso en 2-3 segundos, con recorrido completo.
+        </p>
+      </div>
+
+      <div class="day-selector" id="day-selector"></div>
+
+      <div class="card" id="day-content"></div>
+
+      <!-- Temporizador flotante/fijo -->
+      <div class="card timer-card">
+        <div class="timer-top">
+          <div>
+            <h3>Temporizador de descanso</h3>
+            <p class="muted" id="timer-label">Listo para iniciar</p>
+          </div>
+          <div class="timer-display" id="timer-display">01:30</div>
+        </div>
+        <div class="timer-controls">
+          <button class="btn-chip" data-time="60">60 s</button>
+          <button class="btn-chip" data-time="90">90 s</button>
+          <button class="btn-chip" data-time="120">2 min</button>
+          <button class="btn-chip" data-time="180">3 min</button>
+          <button class="btn-primary" id="timer-toggle">Iniciar</button>
+          <button class="btn-secondary" id="timer-reset">Reiniciar</button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2>Progresión</h2>
+          <p>
+            Cuando completes todas las series con el máximo de repeticiones y buena técnica,
+            sube el peso (2 a 2,5 kg). Cada 6-8 semanas, una semana suave con la mitad de las series.
+          </p>
+        </div>
+
+        <div class="card">
+          <h2>Movilidad y postura (8-10 min, después de entrenar)</h2>
+          <p>
+            Flexores de cadera, isquiotibiales, pectoral, tobillos y espalda alta: 2x30 s cada uno.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIETA -->
+    <section id="tab-dieta" class="tab-panel">
+      <div class="card">
+        <div class="card-head-row">
+          <h2>Dieta</h2>
+          <span class="badge">aprox. 2.350 kcal · 140 g proteína</span>
+        </div>
+        <ul class="meal-list">
+          <li><strong>Desayuno:</strong> 2 huevos, 60 g de avena, 250 ml de leche, 1 fruta.</li>
+          <li><strong>Media mañana:</strong> yogur natural, fruta y un puñado pequeño de maní.</li>
+          <li><strong>Almuerzo:</strong> 150 g de pollo, carne magra o pescado; 200 g de arroz, quinua o papa cocidos; ensalada; 1 cucharada de aceite.</li>
+          <li><strong>Antes de entrenar:</strong> 2 rebanadas de pan integral y 1 plátano.</li>
+          <li><strong>Cena:</strong> 150 g de carne, pescado o atún; 150 g de arroz o papa; verduras; media palta.</li>
+        </ul>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2>Agua</h2>
+          <p>2,5 a 3 litros, más al jugar fútbol.</p>
+        </div>
+        <div class="card">
+          <h2>Evitar como hábito</h2>
+          <p>
+            Gaseosas, frituras, dulces, comida rápida y alcohol. No hace falta prohibirlos:
+            1 o 2 gustos por semana.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUPLEMENTOS -->
+    <section id="tab-suplementos" class="tab-panel">
+      <div class="card">
+        <h2>Suplementos</h2>
+        <ul class="simple-list">
+          <li><strong>Creatina monohidrato:</strong> 3-5 g todos los días.</li>
+          <li><strong>Proteína whey:</strong> solo si no llego a la proteína con comida.</li>
+          <li><strong>Cafeína (opcional):</strong> 100-200 mg antes de entrenar, no de noche.</li>
+          <li><strong>Vitamina D:</strong> solo si un análisis o un médico lo indica.</li>
+          <li class="danger-item"><strong>Evitar:</strong> quemadores de grasa, prohormonas, SARMs y esteroides.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- PROGRESO -->
+    <section id="tab-progreso" class="tab-panel">
+      <div class="card">
+        <h2>Registro semanal de peso y cintura</h2>
+        <form id="progress-form" class="progress-form">
+          <div class="field">
+            <label for="prog-date">Fecha</label>
+            <input type="date" id="prog-date" required />
+          </div>
+          <div class="field">
+            <label for="prog-weight">Peso (kg)</label>
+            <input type="number" step="0.1" id="prog-weight" placeholder="Ej: 72.0" required />
+          </div>
+          <div class="field">
+            <label for="prog-waist">Cintura (cm)</label>
+            <input type="number" step="0.1" id="prog-waist" placeholder="Ej: 80.5" required />
+          </div>
+          <button type="submit" class="btn-primary">Guardar registro</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Gráfico de evolución</h2>
+        <div class="chart-wrap">
+          <canvas id="progress-chart"></canvas>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Historial</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Fecha</th>
+                <th>Peso (kg)</th>
+                <th>Cintura (cm)</th>
+                <th>Acción</th>
+              </tr>
+            </thead>
+            <tbody id="progress-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONSEJOS -->
+    <section id="tab-consejos" class="tab-panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Consejos generales</h2>
+          <ul class="simple-list">
+            <li>Dormir 7 a 9 horas.</li>
+            <li>Pesarme 3 veces por semana en ayunas y usar el promedio.</li>
+            <li>Medir cintura y tomar fotos cada 2 semanas.</li>
+            <li>Si la cintura no baja en 3 semanas, quitar 150-200 kcal. Si no subo fuerza y bajo de peso rápido, sumar 150-200 kcal.</li>
+            <li>Ante dolor articular o lesión, parar y consultar.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h2>Cuidado personal</h2>
+          <ul class="simple-list">
+            <li>Lavar la cara y el cuerpo después de entrenar.</li>
+            <li>Protector solar FPS 30 o más todos los días.</li>
+            <li>Cuidar la postura y mantener un corte de cabello que me favorezca.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
